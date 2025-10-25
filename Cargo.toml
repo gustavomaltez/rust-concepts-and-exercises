@@ -1,0 +1,74 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "01-ownership-borrowing",
+    "02-advanced-types",
+    "03-error-handling",
+    "04-traits-generics",
+    "05-smart-pointers",
+    "06-concurrency",
+    "07-iterators-closures",
+    "08-macros",
+    "09-unsafe-ffi",
+    "10-advanced-traits",
+    "11-zero-cost-abstractions",
+    "12-real-world-projects",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Rust Learner"]
+license = "MIT OR Apache-2.0"
+
+# Shared dependencies that can be used across all workspace members
+[workspace.dependencies]
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+futures = "0.3"
+
+# Concurrency
+crossbeam = "0.8"
+rayon = "1.8"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Testing and benchmarking
+criterion = "0.5"
+proptest = "1.4"
+
+# Macros
+quote = "1.0"
+syn = { version = "2.0", features = ["full"] }
+proc-macro2 = "1.0"
+
+# Utilities
+itertools = "0.12"
+once_cell = "1.19"
+lazy_static = "1.4"
+
+[profile.dev]
+# Faster compile times for development
+opt-level = 0
+debug = true
+
+[profile.release]
+# Maximum optimization for release builds
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.bench]
+# Optimized for benchmarking
+inherits = "release"

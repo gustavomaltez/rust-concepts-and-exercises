@@ -1,0 +1,21 @@
+# cargo-watch configuration for the workspace
+# This file provides default behavior for cargo-watch across all projects
+
+[watch]
+# Ignore common directories that don't need watching
+ignore = [
+    "target/",
+    ".git/",
+    "*.md",
+    "*.txt"
+]
+
+# Watch these file extensions
+watch = [
+    "*.rs",
+    "*.toml"
+]
+
+[exec]
+# Clear screen before each run
+clear = true
